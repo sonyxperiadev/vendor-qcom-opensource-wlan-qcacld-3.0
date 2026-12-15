@@ -1005,6 +1005,10 @@
 #define HIF_SNOC (1)
 #endif
 
+#ifdef CONFIG_FEATURE_ENABLE_CE_DP_IRQ_AFFINE
+#define FEATURE_ENABLE_CE_DP_IRQ_AFFINE (1)
+#endif
+
 #ifdef CONFIG_HL_DP_SUPPORT
 #define CONFIG_HL_SUPPORT (1)
 #endif
@@ -2660,6 +2664,13 @@
 
 #ifdef CONFIG_FOURTH_CONNECTION_AUTO
 #define FOURTH_CONNECTION_AUTO (1)
+#endif
+
+/* QCA6490 FW does not fully answer WMI_REQUEST_LINK_STATS_CMDID over QMI,
+ * keep that command on WMI (like Kbuild).
+ */
+#ifdef CONFIG_CNSS_QCA6490
+#define WMI_LINK_STATS_NO_QMI (1)
 #endif
 
 #ifdef CONFIG_WMI_SEND_RECV_QMI

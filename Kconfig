@@ -2025,8 +2025,13 @@ config DP_MLO_LINK_STATS_SUPPORT
 	bool "enable CONFIG_DP_MLO_LINK_STATS_SUPPORT"
 	default n
 
+config WLAN_NO_MULTI_IF_NAME
+	bool "Do not define MULTI_IF_NAME"
+	default n
+
 config MULTI_IF_NAME
 	string "set MULTI_IF_NAME"
+	depends on !WLAN_NO_MULTI_IF_NAME
 	default "wlan"
 
 config CFG80211_EXT_FEATURE_AUTH_AND_DEAUTH_RANDOM_TA
@@ -2163,6 +2168,18 @@ config WLAN_TRACE_HIDE_MAC_ADDRESS
 
 config CNSS_QCA6750
 	bool "Enable CNSS_QCA6750"
+	default n
+
+config CNSS_QCA6490
+	bool "Enable CNSS_QCA6490"
+	default n
+
+config FOURTH_CONNECTION_AUTO
+	bool "Enable FOURTH_CONNECTION_AUTO"
+	default n
+
+config CNSS2_SSR_DRIVER_DUMP
+	bool "Enable CNSS2_SSR_DRIVER_DUMP"
 	default n
 
 config QMI_COMPONENT_ENABLE
@@ -2480,4 +2497,93 @@ endif
 config DELAYED_REG_FORCE_WRITE
 	bool "Enable Delayed Reg force write"
 	default n
+
+config ATH_PROCFS_DIAG_SUPPORT
+	bool "Enable athdiag procfs debug support for adrastea"
+	default n
+
+config BUILD_DEBUG_VERSION
+	bool "Enable build debug version"
+	default n
+
+config BUILD_DIAG_VERSION
+	bool "Enable build diag version"
+	default n
+
+config CNSS_ADRASTEA
+	bool "Enable CONFIG_CNSS_ADRASTEA"
+	default n
+
+config ENABLE_DEBUG_ADDRESS_MARKING
+	bool "Enable ENABLE_DEBUG_ADDRESS_MARKING"
+	default n
+
+config FEATURE_BLACKLIST_MGR
+	bool "Enable blacklist manager"
+	default n
+
+config FEATURE_ENABLE_CE_DP_IRQ_AFFINE
+	bool "Enable FEATURE_ENABLE_CE_DP_IRQ_AFFINE"
+	default n
+
+config HIF_LARGE_CE_RING_HISTORY
+	int "Enable CONFIG_HIF_LARGE_CE_RING_HISTORY"
+	default 8192
+
+config HIF_SNOC
+	bool "Enable hif snoc feature"
+	default n
+
+config ICNSS2_HELIUM
+	bool "Enable ICNSS2 feature for Helium"
+	default n
+
+config ICNSS2_MODULE
+	bool "Enable ICNSS2 module"
+	default n
+
+config MCL
+	bool "Enable MCL"
+	default n
+
+config MPC_UT_FRAMEWORK
+	bool "Enable Unit test framework for multiport concurrency"
+	default n
+
+config OL_RX_INDICATION_RECORD
+	bool "Enable OL RX indication record feature"
+	default n
+
+config PKTLOG_LEGACY
+	bool "Enable legacy packet log support"
+	default n
+
+config PLD_SNOC_ICNSS_FLAG
+	bool "Enable pld snoc ICNSS flag"
+	default n
+
+config QCACLD_FEATURE_METERING
+	bool "Enable QCACLD_FEATURE_METERING"
+	default n
+
+config TSOSEG_DEBUG
+	bool "Enable TSOSEG debug INI mechanism"
+	default n
+
+config WLAN_DUMP_IN_PROGRESS
+	bool "Enable dump in progress feature"
+	default n
+
+if CNSS_ADRASTEA
+config ROME_IF
+	string "Enable ROME_IF"
+	default snoc
+endif
+
+if CNSS_QCA6490
+config ROME_IF
+	string "Enable ROME_IF"
+	default pci
+endif
+
 endif # QCA_CLD_WLAN
